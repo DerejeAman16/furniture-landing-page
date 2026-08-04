@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #1c1917;
+  --cream: #fafaf9;
+  --gold: #c19a6b;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 300;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body::before {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+  content: "";
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  position: fixed;
+  z-index: 60;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14;
+  }
+
+  .section-space {
+    @apply py-32 md:py-40 lg:py-48;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.26em] sm:text-xs;
+  }
+
+  .section-title {
+    @apply max-w-5xl text-balance font-display text-4xl font-light leading-[1.02] tracking-[-0.035em] sm:text-5xl lg:text-6xl;
+  }
+
+  .button-dark,
+  .button-light,
+  .button-outline-light {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 text-center text-xs font-bold uppercase tracking-[0.2em] transition duration-300 active:translate-y-px active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold;
+  }
+
+  .button-dark {
+    @apply bg-wood-900 text-cream hover:bg-wood-700;
+  }
+
+  .button-light {
+    @apply bg-cream text-ink hover:bg-gold;
+  }
+
+  .button-outline-light {
+    @apply border border-cream/35 text-cream hover:border-cream hover:bg-cream hover:text-ink;
+  }
+
+  .nav-link {
+    @apply relative py-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-ink/60 transition after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition hover:text-ink hover:after:scale-x-100;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] underline decoration-gold decoration-2 underline-offset-8 transition hover:text-taupe;
+  }
+
+  .field {
+    @apply min-h-12 w-full border-0 border-b border-cream/30 bg-transparent px-0 text-sm text-cream outline-none transition placeholder:text-cream/35 focus:border-gold focus:ring-0;
+  }
+}
+
+.ambient-dark {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(193, 154, 107, 0.13), transparent 28rem),
+    radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.06), transparent 24rem),
+    #1c1917;
+}
+
+.fine-noise {
+  position: relative;
+}
+
+.fine-noise::after {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+  content: "";
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
