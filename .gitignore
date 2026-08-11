@@ -5,3 +5,9 @@ out
 !.env.example
 npm-debug.log*
 .DS_Store
+
+# Local agent and design tooling
+.agents/
+AGENTS.md
+DESIGN.md
+skills-lock.json
